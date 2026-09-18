@@ -10,8 +10,9 @@ const dist = join(process.cwd(), 'dist')
 const built = existsSync(join(dist, 'index.html'))
 
 describe.skipIf(!built)('Built bundle', () => {
-  const assets = readdirSync(join(dist, 'assets')).filter((f) => f.endsWith('.js'))
   it('contains no network API calls', () => {
+    const assets = readdirSync(join(dist, 'assets')).filter((f) => f.endsWith('.js'))
+    expect(assets.length).toBeGreaterThan(0)
     for (const f of assets) {
       const src = readFileSync(join(dist, 'assets', f), 'utf8')
       for (const needle of ['fetch(', 'XMLHttpRequest', 'new WebSocket', 'sendBeacon', 'EventSource(']) {
