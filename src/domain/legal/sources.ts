@@ -182,8 +182,8 @@ export const SOURCES: Source[] = [
     instrument: 'Official website',
     url: 'https://aioffice.gov.ie/national-competent-authorities/',
     as_of: AS_OF,
-    status: 'verify',
-    note: 'Page exists in the site navigation; its content was not read at build time.',
+    status: 'confirmed',
+    note: 'Read 2026-09-18. States each authority remit; the WRC supervises AI in the labour market, the CCPC covers certain Annex I products, the DPC and Central Bank are market surveillance authorities for certain prohibited practices and high-risk uses.',
   },
   {
     id: 'ie-si-366-2025',

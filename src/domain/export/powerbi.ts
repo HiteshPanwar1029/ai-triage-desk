@@ -29,7 +29,6 @@ const RULE_TO_AUTHORITY: Record<string, string> = {
   'IE-DPC': 'dpc',
   'IE-CNAM': 'cnam',
   'IE-WRC': 'wrc',
-  'IE-CCPC': 'ccpc',
   'IE-CRU': 'cru',
 }
 

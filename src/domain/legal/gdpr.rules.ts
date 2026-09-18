@@ -7,8 +7,9 @@ import { trig, has, affectsIndividuals, isLargeScale } from './util'
 import type { Intake } from '../intake/schema'
 
 const legalEffect = (intake: Intake) => intake.blocksAccess || LEGAL_EFFECT_AREAS.has(intake.area)
-const evaluatesPeople = (intake: Intake) => intake.profiling || has(intake, 'scores_people') || has(intake, 'decides_individuals')
-const monitors = (intake: Intake) => has(intake, 'monitors_employees') || has(intake, 'fraud') || has(intake, 'biometrics')
+/** Evaluation and monitoring criteria are about people, so they need individuals to be affected at all. */
+const evaluatesPeople = (intake: Intake) => affectsIndividuals(intake) && (intake.profiling || has(intake, 'scores_people') || has(intake, 'decides_individuals'))
+const monitors = (intake: Intake) => affectsIndividuals(intake) && (has(intake, 'monitors_employees') || has(intake, 'fraud') || has(intake, 'biometrics'))
 const sensitive = (intake: Intake) => intake.personalData === 'special' || intake.personalData === 'children'
 const vulnerable = (intake: Intake) => intake.vulnerable || intake.affected === 'employees' || intake.personalData === 'children'
 

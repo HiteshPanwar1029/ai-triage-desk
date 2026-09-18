@@ -10,14 +10,14 @@ import type { Intake } from '../../src/domain/intake/schema'
 const c = (id: string) => CASE_BY_ID[id]!.intake
 const variants: Intake[] = [
   { ...c('edge-loan-docs'), profiling: true },
-  { ...c('credit-prescoring'), role: 'both' },
+  { ...c('life-underwriting'), role: 'both' },
   { ...c('service-chatbot'), role: 'modifier' },
   { ...c('service-chatbot'), personalData: 'special' },
   { ...c('service-chatbot'), functions: ['biometrics'] },
   { ...c('service-chatbot'), org: 'private' },
-  { ...c('credit-prescoring'), area: 'critical_infra' },
-  { ...c('credit-prescoring'), area: 'specialist' },
-  { ...c('credit-prescoring'), affected: 'businesses' },
+  { ...c('life-underwriting'), area: 'critical_infra' },
+  { ...c('life-underwriting'), area: 'specialist' },
+  { ...c('life-underwriting'), affected: 'businesses' },
 ]
 
 describe('Rule coverage', () => {

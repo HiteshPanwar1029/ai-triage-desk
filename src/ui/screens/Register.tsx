@@ -129,10 +129,10 @@ export function RegisterScreen() {
       {recs && recs.length === 0 ? (
         <div className="panel panel-pad mt-6">
           <h2 className="h3">Nothing saved yet.</h2>
-          <p className="body mt-2">Run an assessment and save it, or load the five sample cases to see the register and exports working.</p>
+          <p className="body mt-2">Run an assessment and save it, or load the sample cases to see the register and exports working.</p>
           <div className="flex gap-2 mt-4">
             <button type="button" className="btn btn--small" onClick={seed}>
-              Load the five sample cases
+              Load the sample cases
             </button>
             <Link to="/new" className="btn btn--ghost btn--small">
               New assessment

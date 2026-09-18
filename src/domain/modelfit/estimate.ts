@@ -89,14 +89,14 @@ export function costCard(intake: Intake): CostCard {
     const frontierEscalation = opt('claude-fable-5-1', 'Frontier LLM on the 20% low-confidence cases', plan, 0.2)
     return {
       taskType: plan.taskType,
-      pattern: 'Cascade: cheap classifier first, frontier model only for low-confidence cases, human review on the rest.',
-      rationale: 'Classification and routing rarely need a frontier model. A dedicated classifier or small model handles the bulk; escalate only what it is unsure about.',
+      pattern: 'Cascade: cheap classifier first, frontier model only for flagged cases, human review on the rest.',
+      rationale: 'Classification and routing rarely need a frontier model. A calibrated classifier or small model handles the bulk and escalates only what it flags. The TypeSafe SDE cascade pattern does this with per-field probabilities and a fixed threshold (0.7 in their cookbook), so one confident red flag escalates rather than being averaged away.',
       options: [classifier, small, opt('claude-sonnet-5', 'Mid LLM', plan)],
       cascade: {
-        label: 'Classifier on everything plus frontier on 20%',
+        label: 'Classifier on everything plus frontier on the flagged 20%',
         parts: [classifier, frontierEscalation],
         monthlyUsd: round2(classifier.monthlyUsd + frontierEscalation.monthlyUsd),
-        assumption: '20% of requests fall below the confidence threshold and are re-run on the frontier model.',
+        assumption: 'Assumes 20% of requests cross the escalation threshold and are re-run on the frontier model. The cookbook does not publish an escalation rate; measure yours on a sample before budgeting.',
       },
       assumptions,
       residency,

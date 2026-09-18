@@ -16,7 +16,7 @@ import { formatDate } from '../../domain/legal/dates'
 import { AUTHORITY_BY_ID } from '../../domain/legal/ireland.rules'
 import type { Intake } from '../../domain/intake/schema'
 
-const RULE_TO_AUTHORITY: Record<string, string> = { 'IE-AIOFFICE': 'aioffice', 'IE-CBI': 'cbi', 'IE-DPC': 'dpc', 'IE-CNAM': 'cnam', 'IE-WRC': 'wrc', 'IE-CCPC': 'ccpc', 'IE-CRU': 'cru' }
+const RULE_TO_AUTHORITY: Record<string, string> = { 'IE-AIOFFICE': 'aioffice', 'IE-CBI': 'cbi', 'IE-DPC': 'dpc', 'IE-CNAM': 'cnam', 'IE-WRC': 'wrc',  'IE-CRU': 'cru' }
 
 export function ResultRoute({ source }: { source: 'draft' | 'case' | 'saved' }) {
   const { caseId, savedId } = useParams()

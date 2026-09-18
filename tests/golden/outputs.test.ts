@@ -12,18 +12,18 @@ import { buildZip, crc32 } from '../../src/domain/export/zip'
 import { inventoryJson } from '../../src/domain/export/json'
 import { memoMarkdown, requirementsMarkdown } from '../../src/domain/export/markdown'
 
-const a1 = evaluate(CASE_BY_ID['credit-prescoring']!.intake)
-const meta = { id: 'TR-0001', createdAt: '2026-09-18T10:00:00.000Z', updatedAt: '2026-09-18T10:00:00.000Z', owner: 'Head of Personal Lending', reviewer: 'Compliance', status: 'Draft' as const, nextReviewDate: '2027-09-18' }
+const a1 = evaluate(CASE_BY_ID['life-underwriting']!.intake)
+const meta = { id: 'TR-0001', createdAt: '2026-09-18T10:00:00.000Z', updatedAt: '2026-09-18T10:00:00.000Z', owner: 'Head of Protection Underwriting', reviewer: 'Compliance', status: 'Draft' as const, nextReviewDate: '2027-09-18' }
 
 describe('Requirements generator', () => {
   const r = generateRequirements(a1)
   it('builds an epic from the name and audience', () => {
-    expect(r.epic.summary).toBe('Deploy Personal-loan credit pre-scoring for customers (individuals)')
+    expect(r.epic.summary).toBe('Deploy Life cover automated underwriting triage for customers (individuals)')
   })
   it('creates one capability story per function and governance stories for fired rules', () => {
     expect(r.capability).toHaveLength(2)
     const g = r.governance.map((s) => s.summary)
-    expect(g).toEqual(expect.arrayContaining(['Human oversight and override', 'DPIA sign-off gate', 'FRIA sign-off gate', 'AI literacy training before access', 'Pre-launch fairness test', 'Monthly drift report', 'Explanation on request']))
+    expect(g).toEqual(expect.arrayContaining(['Human oversight and override', 'DPIA sign-off gate', 'FRIA sign-off gate', 'Art 9 condition documented', 'AI literacy training before access', 'Pre-launch fairness test', 'Monthly drift report', 'Explanation on request']))
     for (const s of r.governance) expect(s.acceptance.every((x) => /^Given .* when .*then /i.test(x))).toBe(true)
   })
   it('exports a Jira-shaped CSV with the five columns', () => {

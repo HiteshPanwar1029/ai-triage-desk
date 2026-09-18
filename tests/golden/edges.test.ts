@@ -49,7 +49,7 @@ describe('E3: no personal data at all', () => {
 
 describe('Determinism', () => {
   it('same input gives the same output', () => {
-    const i = CASE_BY_ID['credit-prescoring']!.intake
+    const i = CASE_BY_ID['life-underwriting']!.intake
     expect(JSON.stringify(evaluate(i))).toBe(JSON.stringify(evaluate(structuredClone(i))))
   })
   it('rejects an invalid intake', () => {
@@ -69,7 +69,7 @@ describe('Other paths', () => {
     expect(a.findings.find((f) => f.ruleId === 'AIA-ANNEX3-NO-INDIVIDUALS')!.status).toBe('verify')
   })
   it('provider role on a high-risk system adds provider duties', () => {
-    const a = evaluate({ ...CASE_BY_ID['credit-prescoring']!.intake, role: 'both' })
+    const a = evaluate({ ...CASE_BY_ID['life-underwriting']!.intake, role: 'both' })
     expect(a.findings.map((f) => f.ruleId)).toEqual(expect.arrayContaining(['AIA-PROVIDER-DUTIES', 'AIA-26-DEPLOYER-DUTIES']))
   })
   it('modifier role raises the Art 25 note', () => {
@@ -104,19 +104,19 @@ describe('Other paths', () => {
     const a = evaluate({ ...CASE_BY_ID['service-chatbot']!.intake, functions: ['biometrics'] })
     expect(a.findings.map((f) => f.ruleId)).toContain('AIA-50-EMOTION-BIOMETRIC')
   })
-  it('CCPC and CRU appear for non-financial consumer and critical-infrastructure cases', () => {
+  it('an unregulated private company gets the no-sectoral-regulator note; critical infrastructure gets the CRU note', () => {
     const a = evaluate({ ...CASE_BY_ID['service-chatbot']!.intake, org: 'private' })
-    expect(a.findings.map((f) => f.ruleId)).toContain('IE-CCPC')
-    const b = evaluate({ ...CASE_BY_ID['credit-prescoring']!.intake, area: 'critical_infra' })
+    expect(a.findings.map((f) => f.ruleId)).toContain('IE-UNREGULATED-SECTOR')
+    const b = evaluate({ ...CASE_BY_ID['life-underwriting']!.intake, area: 'critical_infra' })
     expect(b.findings.map((f) => f.ruleId)).toContain('IE-CRU')
   })
   it('high-risk plus fully automated with no override is Redesign even without Art 22', () => {
-    const a = evaluate({ ...CASE_BY_ID['credit-prescoring']!.intake, decisionRole: 'automated', blocksAccess: true, oversight: { namedOwner: true, humanOverride: false }, personalData: 'none' })
+    const a = evaluate({ ...CASE_BY_ID['life-underwriting']!.intake, decisionRole: 'automated', blocksAccess: true, oversight: { namedOwner: true, humanOverride: false }, personalData: 'none' })
     expect(a.gdpr.art22).toBe(false)
     expect(a.verdict).toBe('Redesign')
   })
   it('FRIA plus DPIA raises the Art 27(4) bridge note', () => {
-    const a = run('credit-prescoring')
+    const a = run('life-underwriting')
     expect(a.findings.map((f) => f.ruleId)).toContain('GDPR-27-4-BRIDGE')
   })
 })

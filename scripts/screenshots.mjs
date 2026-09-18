@@ -15,8 +15,8 @@ const BASE = `http://127.0.0.1:${PORT}`
 const pages = [
   ['home', '/'],
   ['intake-step3', '/new?step=3'],
-  ['result-case1', '/case/credit-prescoring'],
-  ['memo-case1', '/case/credit-prescoring', 'memo'],
+  ['result-case1', '/case/life-underwriting'],
+  ['memo-case1', '/case/life-underwriting', 'memo'],
   ['register', '/register'],
   ['about', '/about'],
 ]

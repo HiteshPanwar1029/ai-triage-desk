@@ -83,7 +83,7 @@ export function Home() {
       <section className="section" id="samples" aria-labelledby="samples-h">
         <div className="section-head">
           <div>
-            <div className="kicker">Five seeded cases</div>
+            <div className="kicker">{CASES.length} seeded cases</div>
             <h2 className="h2" id="samples-h">
               Try a sample case
             </h2>
@@ -99,6 +99,7 @@ export function Home() {
                 </span>
                 <span className="sample-title">{c.title}</span>
                 <span className="sample-blurb">{c.blurb}</span>
+                <span className="sample-blurb" style={{ color: "rgba(var(--fg-rgb), 0.8)" }}>{c.why}</span>
                 <span className="kicker">
                   {a.aiact.tierLabel} · {a.gdpr.dpiaLabel}
                 </span>

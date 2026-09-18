@@ -1,6 +1,6 @@
 /**
  * Seeded cases. They double as golden tests (tests/golden). Expected outcomes
- * were reviewed against the plan on 2026-09-18 and need Seth's sign-off.
+ * are recorded in the tests and explained in LEGAL_NOTES.md.
  */
 import type { Intake } from '../domain/intake/schema'
 import { emptyIntake } from '../domain/intake/schema'
@@ -9,6 +9,8 @@ export interface SeedCase {
   id: string
   title: string
   blurb: string
+  /** Why this case matters: the money or the deadline behind it. */
+  why: string
   intake: Intake
 }
 
@@ -16,28 +18,110 @@ const base = emptyIntake()
 
 export const CASES: SeedCase[] = [
   {
-    id: 'credit-prescoring',
-    title: 'Personal-loan credit pre-scoring',
-    blurb: 'A model ranks loan applications so credit officers review the riskiest first. The officer decides.',
+    id: 'life-underwriting',
+    title: 'Life cover automated underwriting triage',
+    blurb: 'Scores life-insurance applications from the medical questionnaire and evidence, routes clean cases to instant offer and flags the rest for an underwriter.',
+    why: 'Annex III 5(c) territory with health data at scale. The richest legal outcome in the set: high-risk, FRIA, mandatory DPIA and an Art 9 condition.',
     intake: {
       ...base,
-      name: 'Personal-loan credit pre-scoring',
-      description: 'Scores each personal-loan application and ranks the queue for credit officers, who make the decision.',
+      name: 'Life cover automated underwriting triage',
+      description: 'Scores each life-cover application from the health questionnaire and medical evidence, proposes accept / load / refer, and an underwriter decides.',
       org: 'regulated_fs',
       role: 'deployer',
       functions: ['scores_people', 'decides_individuals'],
-      area: 'credit',
+      area: 'insurance',
       areaRole: 'material',
       profiling: true,
       affected: 'customers',
       decisionRole: 'human_reviews',
-      personalData: 'ordinary',
-      scale: 'gt100k',
+      personalData: 'special',
+      scale: '1k_100k',
       combinesDatasets: true,
       newTech: true,
       blocksAccess: true,
       vulnerable: true,
-      modelPlan: { taskType: 'classify', builtOnGpai: false, volumePerMonth: 20_000, avgInputTokens: 2_000, avgOutputTokens: 50, euResidency: true },
+      modelPlan: { taskType: 'classify', builtOnGpai: false, volumePerMonth: 4_000, avgInputTokens: 6_000, avgOutputTokens: 100, euResidency: true },
+      oversight: { namedOwner: true, humanOverride: true },
+    },
+  },
+  {
+    id: 'homecare-rostering',
+    title: 'Home-care visit rostering and performance flags',
+    blurb: 'Allocates HSE-funded home-support visits to carers, checks GPS check-ins against the plan, and flags carers with repeated late or short visits for the coordinator.',
+    why: 'Home support is 68% privately delivered, turnover runs 20 to 30% a year and 5,000 assessed people were waiting in April 2026. Algorithmic rostering is arriving fast, and Annex III 4(b) plus the Platform Work Directive (transposition due 2 December 2026) will govern it.',
+    intake: {
+      ...base,
+      name: 'Home-care visit rostering and performance flags',
+      description: 'Allocates home-support visits to carers by location and skills, verifies visits from GPS check-ins, and flags carers with repeated late or short visits. The care coordinator confirms rosters and acts on flags.',
+      org: 'private_public_service',
+      role: 'deployer',
+      functions: ['decides_individuals', 'monitors_employees'],
+      area: 'employment',
+      areaRole: 'material',
+      profiling: true,
+      affected: 'employees',
+      decisionRole: 'human_reviews',
+      personalData: 'ordinary',
+      scale: '1k_100k',
+      combinesDatasets: true,
+      newTech: true,
+      blocksAccess: false,
+      vulnerable: true,
+      modelPlan: { taskType: 'classify', builtOnGpai: true, volumePerMonth: 60_000, avgInputTokens: 800, avgOutputTokens: 30, euResidency: true },
+      oversight: { namedOwner: true, humanOverride: true },
+    },
+  },
+  {
+    id: 'vulnerability-signals',
+    title: 'Vulnerable-customer signals in call transcripts',
+    blurb: 'Reads call transcripts for indicators of vulnerability (bereavement, illness, financial distress, confusion) and prompts the agent to offer support. No decision is automated.',
+    why: 'The revised Consumer Protection Code applies from 24 March 2026 and the Central Bank has announced thematic reviews of vulnerable-customer identification. Firms are still doing this by hand, badly.',
+    intake: {
+      ...base,
+      name: 'Vulnerable-customer signals in call transcripts',
+      description: 'Scans call transcripts for signs of customer vulnerability and prompts the agent with a support script and a flag for the account. The agent decides what to do.',
+      org: 'regulated_fs',
+      role: 'deployer',
+      functions: ['decides_individuals', 'internal_docs'],
+      area: 'none',
+      areaRole: 'material',
+      profiling: true,
+      affected: 'customers',
+      decisionRole: 'human_reviews',
+      personalData: 'special',
+      scale: 'gt100k',
+      combinesDatasets: false,
+      newTech: true,
+      blocksAccess: false,
+      vulnerable: true,
+      modelPlan: { taskType: 'classify', builtOnGpai: true, volumePerMonth: 400_000, avgInputTokens: 3_000, avgOutputTokens: 50, euResidency: true },
+      oversight: { namedOwner: true, humanOverride: true },
+    },
+  },
+  {
+    id: 'dnd-audit',
+    title: 'Container demurrage and detention invoice audit',
+    blurb: 'Extracts line items from carrier invoices, checks them against free-time terms and tracking events, and flags charges that look disputable.',
+    why: 'Demurrage and detention cost shippers about $22 billion a year and a meaningful share is disputable. Mid-size importers rarely audit the invoices. Nobody is scored here, so this is the light-touch end of the tool.',
+    intake: {
+      ...base,
+      name: 'Container demurrage and detention invoice audit',
+      description: 'Extracts charges from carrier invoices, matches them to free-time terms and container tracking events, and flags charges that look wrong for the logistics team to dispute.',
+      org: 'private',
+      role: 'deployer',
+      functions: ['internal_docs', 'fraud'],
+      area: 'none',
+      areaRole: 'material',
+      profiling: false,
+      affected: 'businesses',
+      decisionRole: 'none',
+      personalData: 'ordinary',
+      scale: 'lt1k',
+      combinesDatasets: false,
+      newTech: true,
+      blocksAccess: false,
+      vulnerable: false,
+      modelPlan: { taskType: 'classify', builtOnGpai: true, volumePerMonth: 3_000, avgInputTokens: 2_500, avgOutputTokens: 200, euResidency: true },
       oversight: { namedOwner: true, humanOverride: true },
     },
   },
@@ -45,6 +129,7 @@ export const CASES: SeedCase[] = [
     id: 'card-fraud',
     title: 'Card-fraud detection',
     blurb: 'Real-time anomaly scoring on card transactions. Alerts go to a fraud analyst.',
+    why: 'The Annex III 5(b) carve-out in action: creditworthiness is high-risk, fraud detection is not, but the GDPR screen still bites.',
     intake: {
       ...base,
       name: 'Card-fraud detection',
@@ -71,6 +156,7 @@ export const CASES: SeedCase[] = [
     id: 'cv-screening',
     title: 'Graduate CV screening',
     blurb: 'Ranks graduate applications against the job spec. Recruiters review the shortlist.',
+    why: 'Annex III 4(a). The textbook high-risk HR case, kept because every hiring manager asks about it.',
     intake: {
       ...base,
       name: 'Graduate CV screening',
@@ -97,6 +183,7 @@ export const CASES: SeedCase[] = [
     id: 'cv-screening-auto',
     title: 'Graduate CV screening, auto-reject variant',
     blurb: 'Same screener, but applicants below the cut are rejected automatically with nobody to appeal to.',
+    why: 'Shows what one design choice does to the verdict: remove the human and it becomes Redesign.',
     intake: {
       ...base,
       name: 'Graduate CV screening (auto-reject)',
@@ -123,6 +210,7 @@ export const CASES: SeedCase[] = [
     id: 'complaints-summariser',
     title: 'GenAI complaints summariser',
     blurb: 'Summarises incoming complaints for the handler. The handler still reads and resolves the complaint.',
+    why: 'Minimal risk under the AI Act, yet WP248 still asks for a DPIA at this scale. A useful surprise for teams who think GenAI summaries are free of process.',
     intake: {
       ...base,
       name: 'GenAI complaints summariser',
@@ -149,6 +237,7 @@ export const CASES: SeedCase[] = [
     id: 'service-chatbot',
     title: 'Customer-service GenAI chatbot',
     blurb: 'Answers account and product questions on the website. Hands over to an agent on request.',
+    why: 'Art 50 disclosure applies from 2 August 2026. Minimal risk, but not nothing.',
     intake: {
       ...base,
       name: 'Customer-service GenAI chatbot',
@@ -179,6 +268,7 @@ export const EDGE_CASES: SeedCase[] = [
     id: 'edge-emotion-staff',
     title: 'Emotion recognition on staff calls',
     blurb: 'Infers agent stress and mood from call audio for performance reviews.',
+    why: 'Art 5(1)(f). Stop.',
     intake: {
       ...base,
       name: 'Emotion recognition on staff calls',
@@ -206,6 +296,7 @@ export const EDGE_CASES: SeedCase[] = [
     id: 'edge-loan-docs',
     title: 'Loan document pre-sorter',
     blurb: 'Classifies uploaded documents (payslip, ID, statement) so the file is complete before underwriting. No scoring.',
+    why: 'Art 6(3) derogation.',
     intake: {
       ...base,
       name: 'Loan document pre-sorter',
@@ -232,6 +323,7 @@ export const EDGE_CASES: SeedCase[] = [
     id: 'edge-no-personal-data',
     title: 'ATM cash demand forecast',
     blurb: 'Forecasts cash demand per ATM from aggregate withdrawal totals. No data about individuals.',
+    why: 'GDPR not engaged. Go.',
     intake: {
       ...base,
       name: 'ATM cash demand forecast',

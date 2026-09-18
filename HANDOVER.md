@@ -1,5 +1,19 @@
 # HANDOVER
 
+## Session 2, 18 September 2026 (Claude Fable 5.1)
+
+Seth reviewed the cases. Changes this session:
+
+- **Cases.** Credit pre-scoring replaced by life cover underwriting triage (Annex III 5(c)). Three new research-backed cases: home-care rostering with performance flags (4(b), FRIA, WRC, Platform Work Directive due 2 Dec 2026), vulnerable-customer signals in call transcripts (Consumer Protection Code 2025, Art 9 at scale), container demurrage and detention invoice audit (minimal risk, light-touch). Nine seeded cases now; each card on the home page carries a one-line why. Evidence and reasoning in LEGAL_NOTES.md.
+- **Legal decisions taken without Seth (as instructed).** Art 5(1)(ba)/(bb) kept in the checklist; WRC confirmed from the AI Office page; IE-CCPC replaced by IE-UNREGULATED-SECTOR because the CCPC's AI Act remit is Annex I products only; CRU stays verify. Logged in LEGAL_NOTES.md.
+- **Pricing.** Jev confirmed at $0.042 per 1M input tokens, output free (TypeSafe cookbook + MindStudio). GPT-5.5 added (verify). Cost card now describes the SDE cascade threshold pattern.
+- **Rule fix.** WP248 evaluation and monitoring criteria now require that individuals are affected.
+- **Deploy.** Pushed to github.com/HiteshPanwar1029/ai-triage-desk, GitHub Pages enabled with the Actions workflow. Live at https://hiteshpanwar1029.github.io/ai-triage-desk/
+- **P5.** PROOF_KIT_PROMPT.md is a paste-ready prompt for the Loom script, slides, CV line and LinkedIn post.
+
+Tests: 106. Screenshots re-taken and reviewed; zero axe violations; memo still one A4 page.
+
+
 ## Session 1, 18 September 2026 (Claude Fable 5.1)
 
 Seth asked for the plan to be read, improved where sensible, and built end to end in one session. Phases P0 to P4 are done except the two items that need his hands (GitHub push / Pages, and the portfolio site bump). P5 (proof kit) is a chat task, not started.
@@ -33,12 +47,11 @@ home, intake-step3, result-case1 (+ viewport-only top), memo-case1, register, ab
 - Playwright uses the chromium-headless-shell already on this machine (v1243 was downloaded during this session).
 - The Bash tool on this machine failed to parse heredocs containing certain characters; the Write tool was used for source files.
 
-### Next steps
+### Next steps (after session 2)
 
-1. **Seth:** review the five case outcomes and the four open items in LEGAL_NOTES.md.
-2. **Seth:** `gh repo create ai-triage-desk --public --source . --push`, then enable Pages (Source: GitHub Actions). The workflow builds at `/ai-triage-desk/`.
-3. **Seth:** add the project to The Governance Layer site and bump the `?v=` cache-busters.
-4. P5 proof kit in chat: Loom script, 5 slides, CV line, LinkedIn post.
+1. **Seth:** paste PROOF_KIT_PROMPT.md into a Claude chat and review the four deliverables.
+2. **Seth:** add the project to The Governance Layer site and bump the `?v=` cache-busters (needs the portfolio repo).
+3. Optional: re-read the S.I. 366/2025 schedule when irishstatutebook.ie is reachable and clear the last verify items.
 
 ### Parking lot
 

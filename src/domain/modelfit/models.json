@@ -1,6 +1,6 @@
 {
   "as_of": "2026-09-18",
-  "note": "Prices in USD per 1M tokens. Check vendor pages before quoting. Anthropic prices confirmed against the Claude API reference bundled with Claude Code (cached 2026-06-24). Others are as supplied in the plan.",
+  "note": "Prices in USD per 1M tokens. Check vendor pages before quoting. Anthropic prices confirmed against the Claude API reference bundled with Claude Code (cached 2026-06-24). TypeSafe Jev confirmed against the TypeSafe SDE cascade cookbook and a MindStudio pricing article of 18 Sep 2026. GPT-5.5 taken from the TypeSafe cookbook. GPT-6 Astra and Gemini 3.8 Flash as supplied in the plan.",
   "models": [
     {
       "id": "claude-fable-5-1",
@@ -43,6 +43,19 @@
       "status": "confirmed"
     },
     {
+      "id": "gpt-5-5",
+      "name": "GPT-5.5",
+      "vendor": "OpenAI",
+      "class": "mid-high",
+      "class_label": "Mid-high LLM",
+      "input_usd_per_mtok": 5,
+      "output_usd_per_mtok": 30,
+      "notes": "Price as quoted in the TypeSafe SDE cascade cookbook, not from the vendor page.",
+      "as_of": "2026-09-18",
+      "source_url": "https://docs.typesafe.ai/cookbooks/sde_cascade",
+      "status": "verify"
+    },
+    {
       "id": "claude-sonnet-5",
       "name": "Claude Sonnet 5",
       "vendor": "Anthropic",
@@ -83,16 +96,16 @@
     },
     {
       "id": "typesafe-jev",
-      "name": "TypeSafe Jev",
+      "name": "TypeSafe Jev (jev-1.12)",
       "vendor": "TypeSafe",
       "class": "classifier",
       "class_label": "System One classifier",
       "input_usd_per_mtok": 0.042,
       "output_usd_per_mtok": 0,
-      "notes": "Early access. Returns choices with probabilities, no free text. The direct API has no zero-retention option below enterprise.",
+      "notes": "$42 per billion input tokens, output free. Returns calibrated probabilities per question, no free text. Retention terms not stated in the sources read; ask before sending customer data.",
       "as_of": "2026-09-18",
-      "source_url": "",
-      "status": "verify"
+      "source_url": "https://docs.typesafe.ai/cookbooks/sde_cascade",
+      "status": "confirmed"
     }
   ]
 }

@@ -28,7 +28,7 @@ Every conclusion shows the rule that fired, the answers that triggered it, and a
 ```
 npm install
 npm run dev        # local dev server
-npm test           # 93 tests: golden cases, edge cases, integrity checks
+npm test           # 106 tests: golden cases, edge cases, integrity checks
 npm run build      # tsc + vite build
 npm run shots      # headless screenshots at 390px and 1440px + axe + A4 memo check (needs a build)
 ```
