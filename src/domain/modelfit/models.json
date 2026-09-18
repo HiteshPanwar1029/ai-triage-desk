@@ -1,0 +1,98 @@
+{
+  "as_of": "2026-09-18",
+  "note": "Prices in USD per 1M tokens. Check vendor pages before quoting. Anthropic prices confirmed against the Claude API reference bundled with Claude Code (cached 2026-06-24). Others are as supplied in the plan.",
+  "models": [
+    {
+      "id": "claude-fable-5-1",
+      "name": "Claude Fable 5.1",
+      "vendor": "Anthropic",
+      "class": "frontier",
+      "class_label": "Frontier LLM",
+      "input_usd_per_mtok": 10,
+      "output_usd_per_mtok": 50,
+      "cache_read_usd_per_mtok": 0.25,
+      "notes": "Most capable. Cache reads $0.25 per 1M tokens. 30-day retention required; no zero-data-retention without authorisation.",
+      "as_of": "2026-09-18",
+      "source_url": "https://docs.claude.com/en/docs/about-claude/pricing",
+      "status": "confirmed"
+    },
+    {
+      "id": "gpt-6-astra",
+      "name": "GPT-6 Astra",
+      "vendor": "OpenAI",
+      "class": "frontier",
+      "class_label": "Frontier LLM",
+      "input_usd_per_mtok": 10,
+      "output_usd_per_mtok": 50,
+      "notes": "Limited access at launch.",
+      "as_of": "2026-09-18",
+      "source_url": "https://openai.com/api/pricing/",
+      "status": "verify"
+    },
+    {
+      "id": "claude-opus-5",
+      "name": "Claude Opus 5",
+      "vendor": "Anthropic",
+      "class": "mid-high",
+      "class_label": "Mid-high LLM",
+      "input_usd_per_mtok": 5,
+      "output_usd_per_mtok": 25,
+      "notes": "Strong reasoning at half the frontier price.",
+      "as_of": "2026-09-18",
+      "source_url": "https://docs.claude.com/en/docs/about-claude/pricing",
+      "status": "confirmed"
+    },
+    {
+      "id": "claude-sonnet-5",
+      "name": "Claude Sonnet 5",
+      "vendor": "Anthropic",
+      "class": "mid",
+      "class_label": "Mid LLM",
+      "input_usd_per_mtok": 2,
+      "output_usd_per_mtok": 10,
+      "notes": "Good default for summarising and drafting with review.",
+      "as_of": "2026-09-18",
+      "source_url": "https://docs.claude.com/en/docs/about-claude/pricing",
+      "status": "confirmed"
+    },
+    {
+      "id": "gemini-3-8-flash",
+      "name": "Gemini 3.8 Flash",
+      "vendor": "Google",
+      "class": "small",
+      "class_label": "Small LLM",
+      "input_usd_per_mtok": 0.75,
+      "output_usd_per_mtok": 3.75,
+      "notes": "Fast and cheap for routing and extraction.",
+      "as_of": "2026-09-18",
+      "source_url": "https://ai.google.dev/pricing",
+      "status": "verify"
+    },
+    {
+      "id": "claude-haiku-4-5",
+      "name": "Claude Haiku 4.5",
+      "vendor": "Anthropic",
+      "class": "small",
+      "class_label": "Small LLM",
+      "input_usd_per_mtok": 1,
+      "output_usd_per_mtok": 5,
+      "notes": "Small, fast. 200K context.",
+      "as_of": "2026-09-18",
+      "source_url": "https://docs.claude.com/en/docs/about-claude/pricing",
+      "status": "confirmed"
+    },
+    {
+      "id": "typesafe-jev",
+      "name": "TypeSafe Jev",
+      "vendor": "TypeSafe",
+      "class": "classifier",
+      "class_label": "System One classifier",
+      "input_usd_per_mtok": 0.042,
+      "output_usd_per_mtok": 0,
+      "notes": "Early access. Returns choices with probabilities, no free text. The direct API has no zero-retention option below enterprise.",
+      "as_of": "2026-09-18",
+      "source_url": "",
+      "status": "verify"
+    }
+  ]
+}
