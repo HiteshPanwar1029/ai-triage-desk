@@ -1,8 +1,14 @@
 # AI Use-Case Triage Desk
 
+**Can we use AI for this?** Answer eighteen plain questions and get a go or no-go you can trace back to the law.
+
+**[Try it live](https://hiteshpanwar1029.github.io/ai-triage-desk/)** · [See a sample: AI screening of graduate CVs](https://hiteshpanwar1029.github.io/ai-triage-desk/case/cv-screening)
+
+![The result for an AI tool that screens graduate CVs: go with conditions, high-risk under the EU AI Act, DPIA required](docs/screenshot.png)
+
 A static web app that turns "we want to use AI for X" into an indicative, cited go/no-go in about ten minutes, for an AI business analyst at an Irish regulated firm.
 
-Answer eighteen plain questions and get:
+What you get:
 
 1. EU AI Act classification: tier, applicable dates, obligations for your role.
 2. GDPR screen: DPIA required / likely / not indicated, Art 22 flag, special-category flag, the DPC Art 35(4) list.
